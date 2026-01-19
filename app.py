@@ -21,17 +21,85 @@ st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap');
+
+/* 全域字體設定 (預設深色，適用於主畫面白底) */
 .stApp { background-color: #FAFAF8; font-family: 'Noto Serif TC', serif !important; }
 p, div, h1, h2, h3, h4, span, label, button { color: #2C2C2C !important; }
+
+/* --- [關鍵修正] 側邊欄專用設定 (強制轉為白色系) --- */
+[data-testid="stSidebar"] {
+    background-color: #262730 !important; /* 確保背景是深色 */
+}
+[data-testid="stSidebar"] p, 
+[data-testid="stSidebar"] div, 
+[data-testid="stSidebar"] h1, 
+[data-testid="stSidebar"] h2, 
+[data-testid="stSidebar"] h3, 
+[data-testid="stSidebar"] span, 
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] .stMarkdown {
+    color: #FFFFFF !important; /* 強制文字變白 */
+}
+/* 側邊欄的圖示 (SVG) 變白 */
+[data-testid="stSidebar"] svg {
+    fill: #FFFFFF !important;
+    stroke: #FFFFFF !important;
+}
+/* 側邊欄的 Radio Button 選中狀態顏色優化 */
+[data-testid="stSidebar"] div[role="radiogroup"] label[data-baseweb="radio"] {
+    color: #FFFFFF !important;
+}
+
+/* --- Header & Hamburger Menu --- */
 header[data-testid="stHeader"] { background-color: transparent !important; z-index: 99999 !important; height: 60px; }
-button[data-testid="stSidebarCollapsedControl"] { background-color: rgba(255, 255, 255, 0.8) !important; border-radius: 50%; width: 40px; height: 40px; border: 1px solid rgba(0,0,0,0.1); }
-.hero-header { background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Skyscrapers_of_Shinjuku_2009_January.jpg/1200px-Skyscrapers_of_Shinjuku_2009_January.jpg'); background-size: cover; background-position: center; padding: 40px 20px; border-radius: 0 0 20px 20px; margin: -60px -20px 20px -20px; text-align: center; color: white !important; }
-.hero-title { color: #FFFFFF !important; font-size: 2rem; font-weight: 900; letter-spacing: 2px; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+/* 漢堡選單按鈕 (左上角) 維持深色以便在淺色 Hero 圖上顯示 */
+button[data-testid="stSidebarCollapsedControl"] { 
+    color: #333333 !important; 
+    background-color: rgba(255, 255, 255, 0.8) !important; 
+    border-radius: 50%; width: 40px; height: 40px; 
+    border: 1px solid rgba(0,0,0,0.1); 
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+button[data-testid="stSidebarCollapsedControl"] svg {
+    fill: #333333 !important;
+    stroke: #333333 !important;
+}
+
+/* Hero Section */
+.hero-header { 
+    background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Skyscrapers_of_Shinjuku_2009_January.jpg/1200px-Skyscrapers_of_Shinjuku_2009_January.jpg'); 
+    background-size: cover; 
+    background-position: center; 
+    padding: 40px 20px; 
+    border-radius: 0 0 20px 20px; 
+    margin: -60px -20px 20px -20px; 
+    text-align: center; 
+}
+h1.hero-title { 
+    color: #FFFFFF !important; 
+    font-size: 2.2rem; 
+    font-weight: 900; 
+    letter-spacing: 2px; 
+    text-shadow: 0 2px 4px rgba(0,0,0,0.6); 
+    margin-bottom: 0px !important;
+}
+div.hero-subtitle {
+    color: #FFFFFF !important;
+    font-size: 1rem;
+    font-family: 'Lato', sans-serif;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.6);
+}
 .clock-badge { background-color: rgba(45, 52, 54, 0.9); color: #fab1a0 !important; padding: 5px 15px; border-radius: 20px; font-weight: bold; font-size: 0.9rem; display: inline-block; margin-top: 10px; border: 1px solid #fab1a0; }
+
+/* Components */
 div[data-baseweb="tab-list"] { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto !important; gap: 8px; padding-bottom: 5px; border-bottom: 1px solid #ddd; }
 div[data-baseweb="tab-list"]::-webkit-scrollbar { display: none; }
 button[data-baseweb="tab"] { background-color: #FFFFFF !important; border: 1px solid #E0E0E0 !important; border-radius: 50px !important; padding: 6px 16px !important; font-size: 0.9rem !important; color: #888 !important; white-space: nowrap !important; flex: 0 0 auto !important; }
 button[aria-selected="true"] { background-color: #A64B59 !important; color: #FFFFFF !important; border: 1px solid #A64B59 !important; }
+
+/* Weather */
 .weather-dashboard { background-color: #FFFFFF; border-radius: 12px; border: 1px solid #e9ecef; margin-bottom: 20px; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.03); }
 .weather-main { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; background-color: #f8f9fa; border-bottom: 1px solid #eee; }
 .weather-temp-big { font-size: 2.5rem; font-family: 'Lato', sans-serif; font-weight: 300; color: #333 !important; }
@@ -39,6 +107,8 @@ button[aria-selected="true"] { background-color: #A64B59 !important; color: #FFF
 .hourly-scroll { display: flex !important; flex-direction: row !important; overflow-x: auto !important; white-space: nowrap !important; padding: 15px 10px; gap: 12px; background-color: white; }
 .hourly-scroll::-webkit-scrollbar { display: none; }
 .hourly-card { display: inline-block !important; min-width: 60px; text-align: center; padding: 8px 5px; border-radius: 8px; background-color: #fcfcfc; border: 1px solid #f0f0f0; flex: 0 0 auto !important; }
+
+/* Timeline */
 .timeline-container { position: relative; padding-left: 20px; }
 .timeline-container::before { content: ''; position: absolute; left: 85px; top: 0; bottom: 0; width: 2px; background-color: #E0E0E0; z-index: 0; }
 .timeline-block { display: flex; align-items: flex-start; margin-bottom: 30px; position: relative; }
@@ -54,6 +124,8 @@ summary::-webkit-details-marker { display: none; }
 .card-rating { font-size: 0.85rem; color: #f39c12; font-weight: bold; background: #fff; padding: 2px 6px; border-radius: 4px; border: 1px solid #eee; }
 .card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .mini-tag { font-size: 0.7rem; background-color: #e9ecef; color: #666 !important; padding: 3px 8px; border-radius: 12px; }
+
+/* Transport Card */
 .transport-container { margin-left: 95px; margin-bottom: 15px; position: relative; width: calc(100% - 95px); }
 .transport-icon-on-line { position: absolute; left: -19px; top: 12px; width: 20px; height: 20px; background-color: #f0f2f6; border: 2px solid #adb5bd; border-radius: 50%; color: #666; text-align: center; line-height: 16px; font-size: 10px; z-index: 2; }
 details.transport-box { background-color: #f8f9fa; border: 2px dashed #b0bec5; border-radius: 8px; overflow: hidden; transition: all 0.3s ease; }
@@ -179,11 +251,12 @@ itinerary_db = {
         "events": [
             {
                 "time": "14:20", "title": "抵達東京成田", "type": "transport", "loc": "成田国際空港", "lat": 35.7719, "lon": 140.3929, 
-                "img": "day1_airport.jpg", "desc": "入境後，請先至 JR 東日本旅行服務中心領取 JR PASS。", "tags": ["入境", "JR PASS"], "rating": ""
+                "img": "day1_airport.jpg", "desc": "入境後，請先至 JR 東日本旅行服務中心領取 JR PASS，並劃位前往長野的新幹線。", "tags": ["入境", "JR PASS"], "rating": ""
             },
             {
                 "time": "18:00", "title": "長野大都會飯店 (Check-in)", "type": "hotel", "loc": "長野駅直結", "lat": 36.64308, "lon": 138.18685, 
-                "img": "day1_hotel_nagano.jpg", "desc": "【已預訂】標準雙床房 (Standard Twin)。", "tags": ["Booking.com"], "rating": "4.2 ⭐",
+                "img": "day1_hotel_nagano.jpg", "desc": "【已預訂】標準雙床房 (Standard Twin)。價格: ¥67,140 (2晚)。位於 JR 長野站直結，交通極度便利。", 
+                "tags": ["Booking.com", "車站直結"], "rating": "4.2 ⭐",
                 "transport_options": [
                     {"type": "rec", "name": "最快：N'EX + 北陸新幹線", "route": "成田機場 ⮕ 東京站 ⮕ 長野站", "time": "約 3 小時", "price": "使用 JR PASS (免費)", "link": "https://www.jreast.co.jp/multi/zh-CHT/nex/", "note": "N'EX直達東京站(約1hr) → 轉乘新幹線 Kagayaki (約1.5hr)"}
                 ]
@@ -484,3 +557,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
